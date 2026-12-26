@@ -18,15 +18,23 @@ require_once __DIR__ . '/security.php';
 validate_origin();
 enforce_rate_limit(10, 300); // 10 submissions per 5 minutes
 
+// PHP discards the whole form when an upload exceeds post_max_size
+if (empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    http_response_code(413);
+    echo json_encode(['success' => false, 'error' => 'That photo is too large. Please remove it and try again.']);
+    exit;
+}
+
 // Sanitize input
 function sanitize($input) {
-    return htmlspecialchars(strip_tags(trim($input)), ENT_QUOTES, 'UTF-8');
+    // Emails are plain text, so HTML escaping would garble names like O'Brien
+    return is_string($input) ? strip_tags(trim($input)) : '';
 }
 
 // Validate required fields
 $name = sanitize($_POST['name'] ?? '');
 $phone = sanitize($_POST['phone'] ?? '');
-$email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
+$email = filter_var(sanitize($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
 if ($email === false) $email = '';
 $service_type = sanitize($_POST['service_type'] ?? '');
 $sub_service = sanitize($_POST['sub_service'] ?? '');
@@ -58,6 +66,21 @@ $adaptive_fields = ['drain_type', 'drain_duration', 'wh_action', 'wh_type', 'wh_
 foreach ($adaptive_fields as $field) {
     if (!empty($_POST[$field])) {
         $adaptive_answers[$field] = sanitize($_POST[$field]);
+    }
+}
+
+// Optional photo: check the real file type, not the name the browser sent
+$photo = null;
+$photo_note = '';
+$upload = $_FILES['photo'] ?? null;
+if (is_array($upload) && is_int($upload['error']) && $upload['error'] !== UPLOAD_ERR_NO_FILE) {
+    $photo_types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/heic' => 'heic'];
+    $mime = $upload['error'] === UPLOAD_ERR_OK ? (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']) : '';
+    if (isset($photo_types[$mime]) && $upload['size'] <= 10 * 1024 * 1024) {
+        $photo = ['path' => $upload['tmp_name'], 'name' => 'customer-photo.' . $photo_types[$mime]];
+        $photo_note = 'Photo: attached';
+    } else {
+        $photo_note = 'Photo: customer tried to send one but it could not be accepted. Ask them for it.';
     }
 }
 
@@ -96,6 +119,10 @@ if (!empty($description)) {
     $email_body .= "Description:\n{$description}\n\n";
 }
 
+if ($photo_note !== '') {
+    $email_body .= "{$photo_note}\n\n";
+}
+
 $email_body .= "========================================\n";
 $email_body .= "Submitted: " . date('Y-m-d H:i:s') . "\n";
 
@@ -103,11 +130,19 @@ $email_body .= "Submitted: " . date('Y-m-d H:i:s') . "\n";
 require_once 'send-email.php';
 
 $notification_sent = send_email(
-    COMPANY_EMAIL,
+    LEADS_EMAIL,
     "New Lead: {$service_type} — {$name}" . ($urgency === 'asap' ? ' [URGENT]' : ''),
     $email_body,
-    $email  // reply-to = customer email
+    $email,  // reply-to = customer email
+    $photo
 );
+
+// Never tell the customer it worked if the lead did not reach us
+if (!$notification_sent) {
+    http_response_code(502);
+    echo json_encode(['success' => false, 'error' => 'We could not send your request. Please call us at ' . COMPANY_PHONE . '.']);
+    exit;
+}
 
 // Send confirmation to customer (if email provided)
 if (!empty($email)) {
@@ -132,7 +167,4 @@ if (!empty($email)) {
     );
 }
 
-echo json_encode([
-    'success' => $notification_sent,
-    'message' => $notification_sent ? 'Form submitted successfully' : 'Submission received but email delivery issue'
-]);
+echo json_encode(['success' => true, 'message' => 'Form submitted successfully']);

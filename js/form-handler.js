@@ -407,20 +407,35 @@
             submitBtn.textContent = 'Sending...';
         }
 
-        // Submit via AJAX — only advance on server response
+        var submitError = document.getElementById('submit-error');
+        submitError.textContent = '';
+
+        function showSubmitError(message) {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = submitBtn.dataset.originalText;
+            }
+            submitError.textContent = message;
+        }
+
+        var unconfirmed = 'We could not confirm your request was sent. Please call us at (918) 955-4160.';
+
+        // Only show the thank-you step when the server confirms the lead was sent
         var xhr = new XMLHttpRequest();
         xhr.open('POST', 'php/contact-handler.php', true);
         xhr.onload = function() {
-            goToStep(4);
+            var data = null;
+            try { data = JSON.parse(xhr.responseText); } catch (err) { /* handled below */ }
+            if (xhr.status === 200 && data && data.success) {
+                goToStep(4);
+            } else {
+                showSubmitError((data && data.error) || unconfirmed);
+            }
         };
-        xhr.onerror = function() {
-            // Network error — still show confirmation since we can't be sure
-            goToStep(4);
+        xhr.onerror = xhr.ontimeout = function() {
+            showSubmitError(unconfirmed);
         };
-        xhr.ontimeout = function() {
-            goToStep(4);
-        };
-        xhr.timeout = 15000;
+        xhr.timeout = 60000;
         xhr.send(formData);
     });
 

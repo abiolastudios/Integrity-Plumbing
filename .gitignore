@@ -5,6 +5,7 @@
 .rate_limits/
 
 # Logs
+.logs/
 scripts/logs/
 
 # Python cache

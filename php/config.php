@@ -3,8 +3,39 @@
  * Integrity Plumbing — Centralized Configuration
  */
 
-// OpenAI API Key (replace with actual key when deploying)
-define('OPENAI_API_KEY', '');
+/**
+ * Read a private setting from the server environment or the .env file in the
+ * site root. Secrets belong there, never in this file. See .env.example.
+ */
+function env_setting($key, $default = '') {
+    static $file_values = null;
+
+    if ($file_values === null) {
+        $file_values = [];
+        $path = __DIR__ . '/../.env';
+        $lines = is_readable($path) ? file($path, FILE_IGNORE_NEW_LINES) : [];
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '' || $line[0] === '#' || strpos($line, '=') === false) {
+                continue;
+            }
+            list($name, $value) = array_map('trim', explode('=', $line, 2));
+            if (preg_match('/^(["\'])(.*)\1$/', $value, $match)) {
+                $value = $match[2];
+            }
+            $file_values[$name] = $value;
+        }
+    }
+
+    $value = getenv($key);
+    if ($value === false) {
+        $value = $file_values[$key] ?? '';
+    }
+    return $value === '' ? $default : $value;
+}
+
+// OpenAI API Key (optional, enables live chatbot replies)
+define('OPENAI_API_KEY', env_setting('OPENAI_API_KEY'));
 
 // Company Info
 define('COMPANY_NAME', 'Integrity Plumbing');
@@ -12,14 +43,20 @@ define('COMPANY_PHONE', '(918) 955-4160');
 define('COMPANY_EMAIL', 'integrityplumbingdc@me.com');
 define('COMPANY_ADDRESS', '17713 E 92nd St N, Owasso, OK 74055');
 
-// SMTP Configuration
-define('SMTP_HOST', '');           // e.g. smtp.gmail.com, mail.yourdomain.com
-define('SMTP_PORT', 587);          // 587 for TLS, 465 for SSL
-define('SMTP_USERNAME', '');       // your SMTP login (usually email address)
-define('SMTP_PASSWORD', '');       // your SMTP password or app password
-define('SMTP_FROM_EMAIL', 'noreply@integrityplumbingok.com');
+// Where new leads are sent
+define('LEADS_EMAIL', env_setting('LEADS_EMAIL', COMPANY_EMAIL));
+
+// SMTP Configuration (values come from .env)
+define('SMTP_HOST', env_setting('SMTP_HOST'));
+define('SMTP_PORT', (int) env_setting('SMTP_PORT', '587'));       // 587 for TLS, 465 for SSL
+define('SMTP_ENCRYPTION', env_setting('SMTP_ENCRYPTION', 'tls')); // 'tls', 'ssl' or 'none'
+define('SMTP_USERNAME', env_setting('SMTP_USERNAME'));
+define('SMTP_PASSWORD', env_setting('SMTP_PASSWORD'));
+define('SMTP_FROM_EMAIL', env_setting('SMTP_FROM_EMAIL', SMTP_USERNAME));
 define('SMTP_FROM_NAME', 'Integrity Plumbing');
-define('SMTP_ENCRYPTION', 'tls');  // 'tls' or 'ssl'
+
+// Lead timestamps use local Oklahoma time
+date_default_timezone_set('America/Chicago');
 
 // Rate Limiting
 define('RATE_LIMIT_MAX', 20);          // Max requests per window

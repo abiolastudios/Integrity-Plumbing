@@ -11,7 +11,12 @@ require_once __DIR__ . '/PHPMailer/SMTP.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-function send_email($to, $subject, $body, $reply_to = '') {
+function send_email($to, $subject, $body, $reply_to = '', $attachment = null) {
+    if (SMTP_HOST === '') {
+        error_log('Integrity Plumbing mail error: SMTP is not configured (see .env.example)');
+        return false;
+    }
+
     $mail = new PHPMailer(true);
 
     try {
@@ -21,8 +26,9 @@ function send_email($to, $subject, $body, $reply_to = '') {
         $mail->SMTPAuth   = true;
         $mail->Username   = SMTP_USERNAME;
         $mail->Password   = SMTP_PASSWORD;
-        $mail->SMTPSecure = SMTP_ENCRYPTION;
+        $mail->SMTPSecure = SMTP_ENCRYPTION === 'none' ? '' : SMTP_ENCRYPTION;
         $mail->Port       = SMTP_PORT;
+        $mail->Timeout    = 10;
 
         // Sender
         $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
@@ -42,6 +48,10 @@ function send_email($to, $subject, $body, $reply_to = '') {
         $mail->CharSet = 'UTF-8';
         $mail->Subject = $subject;
         $mail->Body    = $body;
+
+        if ($attachment) {
+            $mail->addAttachment($attachment['path'], $attachment['name']);
+        }
 
         $mail->send();
         return true;
