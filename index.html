@@ -118,6 +118,10 @@
     <main id="main-content">
         <!-- Hero Section -->
         <section id="hero" class="hero-section" aria-label="Hero">
+            <picture class="hero-bg">
+                <source media="(max-width: 767px)" srcset="images/hero-plumber-mobile.webp">
+                <img src="images/hero-plumber.webp" width="1800" height="1200" alt="" fetchpriority="high">
+            </picture>
             <div class="hero-overlay"></div>
             <div class="hero-content container">
                 <div class="hero-split">
@@ -221,11 +225,6 @@
                                 <cite>Mark R. &mdash; Google</cite>
                             </div>
                         </div>
-
-                        <div class="hero-credibility">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                            <span>BBB Accredited &mdash; A+ Rated Since 2001</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -241,13 +240,8 @@
                 </div>
                 <div class="services-bento">
                     <!-- Featured Card — Plumbing Repairs -->
-                    <a href="contact.html" class="svc-card-featured" data-number="01">
-                        <div class="svc-featured-decoration" aria-hidden="true">
-                            <svg width="200" height="200" viewBox="0 0 200 200" fill="none" opacity="0.08"><circle cx="160" cy="40" r="120" stroke="white" stroke-width="1.5"/><circle cx="160" cy="40" r="80" stroke="white" stroke-width="1"/></svg>
-                        </div>
-                        <div class="svc-featured-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                        </div>
+                    <a href="contact.html" class="svc-card-featured has-photo" data-number="01">
+                        <div class="svc-featured-photo"><img src="images/services/plumbing-repairs.webp" width="900" height="1187" alt="" loading="lazy"></div>
                         <div class="svc-featured-content">
                             <h3>Plumbing Repairs</h3>
                             <p>Fast, reliable fixes for any plumbing problem in your home or business.</p>
@@ -256,60 +250,48 @@
                     </a>
 
                     <!-- Modern Card — Drain Cleaning -->
-                    <a href="contact.html" class="svc-card-modern" data-number="02" style="--accent:#0E5C58">
-                        <div class="svc-modern-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2v20M2 12h20M7 7l10 10M17 7L7 17"/><circle cx="12" cy="12" r="3"/></svg>
-                        </div>
+                    <a href="contact.html" class="svc-card-modern has-photo" data-number="02" style="--accent:#0E5C58">
+                        <div class="svc-photo"><img src="images/services/drain-cleaning.webp" width="800" height="600" alt="" loading="lazy"></div>
                         <h3>Drain Cleaning</h3>
                         <p>Stubborn clogs cleared fast with professional equipment.</p>
                         <span class="svc-modern-arrow" aria-hidden="true">&rarr;</span>
                     </a>
 
                     <!-- Modern Card — Water Heater Service -->
-                    <a href="contact.html" class="svc-card-modern" data-number="03" style="--accent:#E8872D">
-                        <div class="svc-modern-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10"/><path d="M14 2.05A10 10 0 0 1 22 12"/><path d="M12 8v4l3 3"/></svg>
-                        </div>
+                    <a href="contact.html" class="svc-card-modern has-photo" data-number="03" style="--accent:#E8872D">
+                        <div class="svc-photo"><img src="images/services/water-heater.webp" width="800" height="563" alt="" loading="lazy"></div>
                         <h3>Water Heater Service</h3>
                         <p>Repair, replacement, and installation of all water heater types.</p>
                         <span class="svc-modern-arrow" aria-hidden="true">&rarr;</span>
                     </a>
 
                     <!-- Modern Card — Slab Leak Detection -->
-                    <a href="contact.html" class="svc-card-modern" data-number="04" style="--accent:#2B6CB0">
-                        <div class="svc-modern-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
-                        </div>
+                    <a href="contact.html" class="svc-card-modern has-photo" data-number="04" style="--accent:#2B6CB0">
+                        <div class="svc-photo"><img src="images/services/slab-leak.webp" width="800" height="450" alt="" loading="lazy"></div>
                         <h3>Slab Leak Detection</h3>
                         <p>Advanced technology to find and fix hidden leaks under your foundation.</p>
                         <span class="svc-modern-arrow" aria-hidden="true">&rarr;</span>
                     </a>
 
                     <!-- Modern Card — Gas Line Service -->
-                    <a href="contact.html" class="svc-card-modern" data-number="05" style="--accent:#D69E2E">
-                        <div class="svc-modern-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2v6M8 4l4 4 4-4"/><path d="M4 14h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2z"/><path d="M6 14v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
-                        </div>
+                    <a href="contact.html" class="svc-card-modern has-photo" data-number="05" style="--accent:#D69E2E">
+                        <div class="svc-photo"><img src="images/services/gas-line.webp" width="800" height="600" alt="" loading="lazy"></div>
                         <h3>Gas Line Service</h3>
                         <p>Licensed gas line installation, repair, and pressure testing.</p>
                         <span class="svc-modern-arrow" aria-hidden="true">&rarr;</span>
                     </a>
 
                     <!-- Modern Card — Sewer Video Inspection (wide on desktop) -->
-                    <a href="contact.html" class="svc-card-modern svc-card-wide" data-number="06" style="--accent:#073B3B">
-                        <div class="svc-modern-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                        </div>
+                    <a href="contact.html" class="svc-card-modern svc-card-wide has-photo" data-number="06" style="--accent:#073B3B">
+                        <div class="svc-photo"><img src="images/services/sewer-camera.webp" width="900" height="675" alt="" loading="lazy"></div>
                         <h3>Sewer Video Inspection</h3>
                         <p>Camera inspections to diagnose sewer and drain problems accurately.</p>
                         <span class="svc-modern-arrow" aria-hidden="true">&rarr;</span>
                     </a>
 
                     <!-- Modern Card — Kitchen & Bath Remodel -->
-                    <a href="contact.html" class="svc-card-modern" data-number="07" style="--accent:#38A169">
-                        <div class="svc-modern-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                        </div>
+                    <a href="contact.html" class="svc-card-modern has-photo" data-number="07" style="--accent:#38A169">
+                        <div class="svc-photo"><img src="images/services/kitchen-bath.webp" width="800" height="534" alt="" loading="lazy"></div>
                         <h3>Kitchen &amp; Bath Remodel</h3>
                         <p>Plumbing for your dream kitchen or bathroom renovation.</p>
                         <span class="svc-modern-arrow" aria-hidden="true">&rarr;</span>
@@ -327,6 +309,7 @@
                         <span class="svc-emergency-cta">Call Now &rarr;</span>
                     </a>
                 </div>
+                <p class="photo-credits">Photos (cropped): water heater by <a href="https://commons.wikimedia.org/wiki/File:Rheem_home_gas_water_heater_tank_-_newly_installed.jpg" target="_blank" rel="noopener">Tim Evanson</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>; drain camera by <a href="https://commons.wikimedia.org/wiki/File:CCTV_Inspection_of_Weeping_Tile_with_the_VIPER_Drain_Camera.jpg" target="_blank" rel="noopener">FiberscopeDOTnet</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
                 <div class="services-footer">
                     <p class="services-count">+ 21 more services available</p>
                     <a href="services.html" class="btn btn-accent">View All 29 Services &rarr;</a>

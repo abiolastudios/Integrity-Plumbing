@@ -96,10 +96,23 @@
     .hamburger { display: none; }
 
     /* Hero */
-    .hero-right { display: block; }
-    .hero-split { flex-direction: row; text-align: left; gap: 3rem; align-items: center; }
-    .hero-left { text-align: left; flex: 1 1 55%; }
-    .hero-right { flex: 0 1 420px; }
+    .hero-bg { left: 30%; }
+    .hero-bg img { object-position: center 45%; }
+    .hero-overlay {
+        background:
+            linear-gradient(180deg, rgba(4,34,34,0.8) 0%, transparent 28%, transparent 55%, rgba(4,34,34,0.92) 88%),
+            linear-gradient(90deg, #042222 30%, rgba(4,34,34,0.8) 48%, rgba(4,34,34,0.2) 75%, rgba(4,34,34,0.3) 100%);
+    }
+    .hero-split { align-items: stretch; }
+    .hero-left { text-align: left; max-width: 600px; }
+    .hero-title { font-size: clamp(3rem, 4vw, 3.5rem); }
+    .hero-right {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding-top: 1.75rem;
+        border-top: 1px solid rgba(255,255,255,0.18);
+    }
     .hero-subtitle { margin-left: 0; margin-right: 0; }
     .hero-trust { justify-content: flex-start; }
 

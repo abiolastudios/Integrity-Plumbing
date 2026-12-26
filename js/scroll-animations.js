@@ -20,7 +20,7 @@
     var animateTargets = document.querySelectorAll(
         '.service-card, .why-card, .testimonial-card, .area-item, .stat, ' +
         '.faq-item, .about-text, .photo-placeholder, .section-header, ' +
-        '.hero-content, .estimator-form, .estimator-info, .contact-form-wrapper, .contact-info-panel'
+        '.estimator-form, .estimator-info, .contact-form-wrapper, .contact-info-panel'
     );
 
     animateTargets.forEach(function(el) {
