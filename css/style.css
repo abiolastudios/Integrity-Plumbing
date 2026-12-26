@@ -1161,15 +1161,16 @@ p {
 .faq-search-section {
     background: var(--color-bg);
     padding: 0;
-    margin-top: -2rem;
     position: relative;
     z-index: 2;
 }
 .faq-search-section .container {
     max-width: 700px;
 }
+/* Only the search box overlaps the banner, not the section background */
 .faq-search-wrap {
     position: relative;
+    top: -2rem;
     background: var(--color-white);
     border-radius: var(--radius-lg);
     box-shadow: 0 4px 24px rgba(0,0,0,0.10);
@@ -2548,7 +2549,7 @@ p {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(4,34,34,0.88) 0%, rgba(4,34,34,0.76) 50%, rgba(4,34,34,0.88) 100%);
+    background: linear-gradient(180deg, rgba(4,34,34,0.88) 0%, rgba(4,34,34,0.7) 50%, rgba(4,34,34,0.88) 100%);
 }
 
 .page-hero-photo .container {
@@ -5010,5 +5011,13 @@ p {
 @media (min-width: 1024px) {
     .reviews-grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Stats wrap onto separate rows on phones, so side dividers are not needed */
+@media (max-width: 767px) {
+    .rating-divider,
+    .sa-stat-divider {
+        display: none;
     }
 }
